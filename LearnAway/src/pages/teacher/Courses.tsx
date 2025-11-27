@@ -10,7 +10,6 @@ import {
   BookOpenIcon,
   UsersIcon,
   PlusIcon,
-  EyeIcon,
   PencilIcon,
   TrashIcon,
   PlayIcon,
@@ -349,7 +348,7 @@ const TeacherCourses: React.FC = () => {
       const fileName = `${user.id}/${Math.random().toString(36).substring(2)}.${fileExt}`;
 
       // Upload to Supabase Storage
-      const { data, error } = await supabase.storage
+      const { error } = await supabase.storage
         .from('course-images')
         .upload(fileName, file, {
           cacheControl: '3600',

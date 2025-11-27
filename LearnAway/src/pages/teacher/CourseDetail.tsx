@@ -9,7 +9,6 @@ import { teacherSidebarLinks } from '@/lib/navigation';
 import toast from 'react-hot-toast';
 import {
   PlusIcon,
-  EyeIcon,
   PencilIcon,
   TrashIcon,
   ArrowLeftIcon,
@@ -27,11 +26,16 @@ interface Course {
   id: string;
   title: string;
   description: string;
+  grade_level?: string;
   subject: {
     name: string;
     icon: string;
     color: string;
-  };
+  } | {
+    name: string;
+    icon: string;
+    color: string;
+  }[];
   status: string;
   enrollment_count: number;
 }
@@ -178,7 +182,12 @@ const CourseDetail: React.FC = () => {
       throw error;
     }
 
-    setCourse(data);
+    // Handle subject as array or object
+    const normalizedData = {
+      ...data,
+      subject: Array.isArray(data.subject) ? data.subject[0] : data.subject
+    };
+    setCourse(normalizedData);
   };
 
   const loadLessons = async () => {

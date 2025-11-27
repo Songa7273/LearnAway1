@@ -84,7 +84,6 @@ const TeacherQuizzes: React.FC = () => {
   const [courses, setCourses] = useState<Course[]>([]);
   const [loading, setLoading] = useState(true);
   const [showQuizModal, setShowQuizModal] = useState(false);
-  const [showQuestionModal, setShowQuestionModal] = useState(false);
   const [editingQuiz, setEditingQuiz] = useState<Quiz | null>(null);
   const [selectedQuiz, setSelectedQuiz] = useState<Quiz | null>(null);
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
@@ -465,6 +464,8 @@ const TeacherQuizzes: React.FC = () => {
     }
   };
 
+  // Commented out unused function - can be re-enabled when question modal is implemented
+  /*
   const handleAddQuestion = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedQuiz) return;
@@ -517,6 +518,7 @@ const TeacherQuizzes: React.FC = () => {
       toast.error('Failed to add question: ' + error.message);
     }
   };
+  */
 
   const resetQuizForm = () => {
     setQuizFormData({

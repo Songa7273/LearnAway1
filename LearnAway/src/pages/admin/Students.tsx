@@ -13,12 +13,6 @@ import {
   Cog6ToothIcon,
   PlusIcon,
   MagnifyingGlassIcon,
-  UserIcon,
-  EnvelopeIcon,
-  PhoneIcon,
-  MapPinIcon,
-  CalendarIcon,
-  CheckIcon,
   XMarkIcon,
 } from '@heroicons/react/24/outline';
 

@@ -7,12 +7,14 @@ interface Profile {
   email: string;
   full_name: string;
   role: 'student' | 'teacher' | 'admin';
-  school_name?: string;
-  grade_level?: string;
-  location?: string;
-  phone_number?: string;
-  avatar_url?: string;
+  school_name?: string | null;
+  grade_level?: string | null;
+  location?: string | null;
+  phone_number?: string | null;
+  avatar_url?: string | null;
   is_active: boolean;
+  is_first_login?: boolean;
+  temporary_password?: string | null;
   created_at: string;
   updated_at: string;
 }

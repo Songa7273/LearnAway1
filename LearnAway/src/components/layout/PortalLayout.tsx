@@ -1,16 +1,11 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import {
-  HomeIcon,
-  UserGroupIcon,
   AcademicCapIcon,
-  BookOpenIcon,
-  ChartBarIcon,
-  Cog6ToothIcon,
-  ArrowRightOnRectangleIcon,
   Bars3Icon,
   XMarkIcon,
   UserCircleIcon,
+  ArrowRightOnRectangleIcon,
 } from '@heroicons/react/24/outline';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/AuthContext';

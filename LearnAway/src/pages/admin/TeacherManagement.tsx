@@ -12,7 +12,6 @@ import {
   ChartBarIcon,
   Cog6ToothIcon,
   MagnifyingGlassIcon,
-  CheckIcon,
   XMarkIcon,
   PlusIcon,
   PencilIcon,

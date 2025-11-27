@@ -13,7 +13,6 @@ import {
   ClockIcon,
   AcademicCapIcon,
   PlayIcon,
-  TrophyIcon,
 } from '@heroicons/react/24/outline';
 
 interface Course {
