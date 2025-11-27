@@ -70,14 +70,6 @@ interface QuizFormData {
   status: 'draft' | 'published';
 }
 
-interface QuestionFormData {
-  question_text: string;
-  question_type: 'multiple_choice' | 'true_false' | 'short_answer' | 'essay';
-  points: number;
-  explanation: string;
-  options: { text: string; is_correct: boolean }[];
-}
-
 const TeacherQuizzes: React.FC = () => {
   const { user } = useAuth();
   const [quizzes, setQuizzes] = useState<Quiz[]>([]);
@@ -99,19 +91,6 @@ const TeacherQuizzes: React.FC = () => {
     shuffle_questions: true,
     show_correct_answers: true,
     status: 'draft',
-  });
-
-  const [questionFormData, setQuestionFormData] = useState<QuestionFormData>({
-    question_text: '',
-    question_type: 'multiple_choice',
-    points: 1,
-    explanation: '',
-    options: [
-      { text: '', is_correct: false },
-      { text: '', is_correct: false },
-      { text: '', is_correct: false },
-      { text: '', is_correct: false },
-    ],
   });
 
   useEffect(() => {
@@ -532,21 +511,6 @@ const TeacherQuizzes: React.FC = () => {
       shuffle_questions: true,
       show_correct_answers: true,
       status: 'draft',
-    });
-  };
-
-  const resetQuestionForm = () => {
-    setQuestionFormData({
-      question_text: '',
-      question_type: 'multiple_choice',
-      points: 1,
-      explanation: '',
-      options: [
-        { text: '', is_correct: false },
-        { text: '', is_correct: false },
-        { text: '', is_correct: false },
-        { text: '', is_correct: false },
-      ],
     });
   };
 

@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 import DashboardLayout from '@/components/layout/DashboardLayout';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/lib/supabase';
@@ -11,9 +10,12 @@ import {
   BookOpenIcon,
   ChartBarIcon,
   Cog6ToothIcon,
-  PlusIcon,
   MagnifyingGlassIcon,
-  XMarkIcon,
+  CheckIcon,
+  CalendarIcon,
+  EnvelopeIcon,
+  PhoneIcon,
+  MapPinIcon,
 } from '@heroicons/react/24/outline';
 
 const navigation = [

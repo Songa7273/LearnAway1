@@ -12,7 +12,6 @@ import {
   PencilIcon,
   TrashIcon,
   ArrowLeftIcon,
-  PlayIcon,
   DocumentIcon,
   VideoCameraIcon,
   SpeakerWaveIcon,
@@ -31,11 +30,7 @@ interface Course {
     name: string;
     icon: string;
     color: string;
-  } | {
-    name: string;
-    icon: string;
-    color: string;
-  }[];
+  };
   status: string;
   enrollment_count: number;
 }
@@ -54,21 +49,6 @@ interface Lesson {
   created_at: string;
 }
 
-interface Quiz {
-  id: string;
-  title: string;
-  description: string;
-  instructions: string;
-  time_limit_minutes: number;
-  passing_score: number;
-  max_attempts: number;
-  shuffle_questions: boolean;
-  show_correct_answers: boolean;
-  status: 'draft' | 'published' | 'archived';
-  created_at: string;
-  questions_count?: number;
-}
-
 interface LessonFormData {
   title: string;
   description: string;
@@ -80,18 +60,6 @@ interface LessonFormData {
   status: 'draft' | 'published';
 }
 
-interface QuizFormData {
-  title: string;
-  description: string;
-  instructions: string;
-  time_limit_minutes: number;
-  passing_score: number;
-  max_attempts: number;
-  shuffle_questions: boolean;
-  show_correct_answers: boolean;
-  status: 'draft' | 'published';
-}
-
 const CourseDetail: React.FC = () => {
   const { courseId } = useParams<{ courseId: string }>();
   const navigate = useNavigate();
@@ -99,13 +67,9 @@ const CourseDetail: React.FC = () => {
   
   const [course, setCourse] = useState<Course | null>(null);
   const [lessons, setLessons] = useState<Lesson[]>([]);
-  const [quizzes, setQuizzes] = useState<Quiz[]>([]);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<'lessons' | 'quizzes'>('lessons');
   const [showLessonModal, setShowLessonModal] = useState(false);
-  const [showQuizModal, setShowQuizModal] = useState(false);
   const [editingLesson, setEditingLesson] = useState<Lesson | null>(null);
-  const [editingQuiz, setEditingQuiz] = useState<Quiz | null>(null);
   
   const [formData, setFormData] = useState<LessonFormData>({
     title: '',
@@ -115,18 +79,6 @@ const CourseDetail: React.FC = () => {
     audio_url: '',
     document_url: '',
     duration_minutes: 30,
-    status: 'draft',
-  });
-
-  const [quizFormData, setQuizFormData] = useState<QuizFormData>({
-    title: '',
-    description: '',
-    instructions: '',
-    time_limit_minutes: 30,
-    passing_score: 70,
-    max_attempts: 3,
-    shuffle_questions: true,
-    show_correct_answers: true,
     status: 'draft',
   });
 
@@ -141,7 +93,7 @@ const CourseDetail: React.FC = () => {
     
     try {
       setLoading(true);
-      await Promise.all([loadCourse(), loadLessons(), loadQuizzes()]);
+      await Promise.all([loadCourse(), loadLessons()]);
     } catch (error) {
       console.error('Error loading course data:', error);
       toast.error('Failed to load course data');
@@ -205,32 +157,6 @@ const CourseDetail: React.FC = () => {
     }
 
     setLessons(data || []);
-  };
-
-  const loadQuizzes = async () => {
-    if (!courseId) return;
-
-    const { data, error } = await supabase
-      .from('quizzes')
-      .select(`
-        *,
-        questions:quiz_questions (count)
-      `)
-      .eq('course_id', courseId)
-      .order('created_at', { ascending: false });
-
-    if (error) {
-      console.error('Error fetching quizzes:', error);
-      throw error;
-    }
-
-    // Transform the data to include question counts
-    const quizzesWithCounts = (data || []).map((quiz: any) => ({
-      ...quiz,
-      questions_count: Array.isArray(quiz.questions) ? quiz.questions[0]?.count || 0 : 0,
-    }));
-
-    setQuizzes(quizzesWithCounts);
   };
 
   const handleCreateLesson = async (e: React.FormEvent) => {

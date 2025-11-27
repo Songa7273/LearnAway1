@@ -11,11 +11,11 @@ import {
   BookOpenIcon,
   ChartBarIcon,
   Cog6ToothIcon,
-  MagnifyingGlassIcon,
   XMarkIcon,
   PlusIcon,
   PencilIcon,
   TrashIcon,
+  CheckIcon,
 } from '@heroicons/react/24/outline';
 
 const navigation = [
@@ -30,6 +30,9 @@ interface Teacher {
   id: string;
   full_name: string;
   email: string;
+  phone_number?: string;
+  school_name?: string;
+  location?: string;
   is_active: boolean;
   role: string;
   created_at: string;

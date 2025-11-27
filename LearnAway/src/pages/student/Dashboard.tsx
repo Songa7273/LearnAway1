@@ -10,9 +10,9 @@ import toast from 'react-hot-toast';
 import {
   BookOpenIcon,
   ChartBarIcon,
-  ClockIcon,
   AcademicCapIcon,
   PlayIcon,
+  TrophyIcon,
 } from '@heroicons/react/24/outline';
 
 interface Course {

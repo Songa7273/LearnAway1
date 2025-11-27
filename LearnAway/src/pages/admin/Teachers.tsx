@@ -86,7 +86,9 @@ const TeacherManagementPage: React.FC = () => {
       // Transform the data to flatten subjects
       const transformedTeachers = data.map(teacher => ({
         ...teacher,
-        subjects: teacher.teacher_subject_assignments?.map(assignment => assignment.subject) || []
+        subjects: teacher.teacher_subject_assignments?.map(assignment => 
+          Array.isArray(assignment.subject) ? assignment.subject[0] : assignment.subject
+        ).filter(Boolean) || []
       }));
 
       setTeachers(transformedTeachers);

@@ -13,7 +13,6 @@ import {
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import DashboardLayout from '@/components/layout/DashboardLayout';
-import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/lib/supabase';
 import toast from 'react-hot-toast';
 
@@ -56,10 +55,8 @@ const PREDEFINED_ICONS = [
 ];
 
 const SubjectManagement: React.FC = () => {
-  const { user } = useAuth();
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const [showAddModal, setShowAddModal] = useState(false);
   const [editingSubject, setEditingSubject] = useState<Subject | null>(null);
   const [subjectForm, setSubjectForm] = useState({
@@ -76,7 +73,6 @@ const SubjectManagement: React.FC = () => {
   const fetchSubjects = async () => {
     try {
       setLoading(true);
-      setError(null);
       console.log('Fetching subjects...');
       
       // Simple query first - just get subjects
@@ -147,7 +143,7 @@ const SubjectManagement: React.FC = () => {
       setSubjects(subjectsWithCounts);
     } catch (error) {
       console.error('Error fetching subjects:', error);
-      setError('Failed to load subjects. Please check your permissions.');
+      toast.error('Failed to load subjects. Please check your permissions.');
     } finally {
       setLoading(false);
     }
