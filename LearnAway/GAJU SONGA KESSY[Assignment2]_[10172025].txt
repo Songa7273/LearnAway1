@@ -1,0 +1,377 @@
+﻿FORMATIVE ASSIGNMENT
+
+
+	TITLE:OFFLINE-FIRST LEARNING PLATFORM FOR RURAL STUDENTS
+GAJU SONGA KESSY
+DUE:25TH SEPTEMBER 2025;11:59 PM
+
+
+________________
+
+
+PROJECT PROPOSAL
+
+
+1.Mission Concept
+My mission is to  help disadvantaged youth in rural Africa access quality education, notwithstanding the fact that internet connectivity is very poor in some of these rural communities. This is very important in Africa as over 60% of these communities do not have reliable internet access, which means millions of learners are falling behind in the digital age (UNESCO, 2023).
+ 
+2. Problem Statement
+Numerous primary and secondary school students in rural Africa are unable to access digital learning platforms because they need a continuous internet connection. Current e-learning platforms such as Coursera or Khan Academy are built on the premise of a stable internet and do not store content for offline use.
+
+
+Who: Primary and secondary school students in rural areas.
+
+
+What: An absence of access to online educational materials.
+
+
+Where: Rural African communities.
+
+
+When: An issue that has persisted for the last decade but worsened following the COVID-19 pandemic.
+
+
+Why: Limited or costly internet access and a lack of localized platforms.
+
+
+How: By developing an offline-first mobile app that can sync content when connected and is also functional offline.
+
+
+
+
+
+
+Due: 25th September 2025, 23:59 PM
+	
+
+Software Development Model
+Selected model: Agile  Scrum Model
+Relevance and Implementation: In order to identify usability and relevance we will need iterative testing with real users in rural schools. The agile methodology is the best approach because it allows for rapid prototyping, iterative cycles of testing and feedback, and continual improvement of the design.
+Development Steps:
+* Gather requirements from teachers and students.
+* Sprint planning (2 week cycles).
+* Design and develop minimal viable product functionality.
+* User testing with schools who are representatives of predetermined socio- economic criteria.
+* Refine and make new versions available.
+
+
+
+
+Hypothesis of the solution
+If rural learners are given access to a quality offline-first platform for learning materials and resources, engagement and academic performance will increase by at least 30% in the first term.
+
+
+References
+UNESCO (2023). Global monitoring report: education. Retrieved from  https://www.unesco.org/
+
+
+
+
+
+
+
+
+
+
+  Software Requirements Specification (SRS) Template
+
+
+OFFLINE-FIRST LEARNING PLATFORM
+Prepared by  Gaju Songa Kessy
+African Leadership University
+15th October 2025
+
+
+Table of Contents....................................................................................................................
+ Revision History............................................................................................................................. 
+1.   Introduction.............................................................................................................................
+1.1   Purpose................................................................................................................................. 
+1.2   Inteded Audience.......................................................................................................... 
+1.3   Product scope..........................................................................................................
+
+
+2.   Overall Description................................................................................................................. 
+2.1   Product Perspective................................................................................................................ 
+2.2   Product Functions.................................................................................................................. 
+2.3   User Classes and Characteristics...........................................................................................
+2.4   Operating Environment.......................................................................................................... 
+2.5  User Documentation…………………………………………………………………….
+2.6 Assumptions and Dependencies……………………………………………………………….
+3.   External Interface Requirements........................................................................................... 
+3.1   User Interfaces....................................................................................................................... 
+3.2   Hardware Interfaces............................................................................................................... 
+3.3   Software Interfaces................................................................................................................. 
+3.4   Communications Interfaces..................................................................................................... 
+4.   System Features....................................................................................................................... 
+5.   Other Nonfunctional Requirements......................................................................................
+5.1   Performance Requirements..................................................................................................... 
+6. Appendix................................................................................................................ 
+Appendix A: Glossary................................................................................................................... 
+Appendix B: UML Diagrams and descriptions……………………………………………………
+
+
+
+
+
+
+ 
+Revision History
+Name
+	Date
+	Reason For Changes
+	Version
+	 Gaju Songa kessy
+	 25th September 2025
+	 Initial document creation
+	 1.0
+	 Gaju Songa Kessy
+	 15th October 2025
+	 Uml  diagrams addition
+	 1.1
+	 
+ 
+
+
+1.         Introduction
+1.1         Purpose
+This Software Requirements Specification (SRS) will describe the functional and non-functional requirements for the Offline-First Learning Platform. The Offline-First Learning Platform enables access to educational content without the burden of constant internet connectivity for primary and secondary school students in rural Africa. 
+1.2         Intended Audience
+Developers, project managers, educators, testers, and donor organizations.
+1.3         Product Scope
+The application supports downloading of lessons/quizzes, access to lessons & quizzes in offline mode, and concurrent synchronization of study material. The application is focused on Android devices utilizing minimal storage.
+2.         Overall Description
+2.1         Product Perspective
+The product is an independent mobile application, but may interface with an online content management system that allows a teacher/admin role to upload content.
+2.2         Product Functions
+* User registration and login
+* Downloading of lessons
+* Offline viewing of content
+* Quizzes and Instant feedback
+* Automatic synchronization 
+2.3         User Classes and Characteristics
+* Students: Basic smartphone skills, intermittent internet connection
+* Teachers/Admin: Moderate tech skills, regular internet access to upload materials.
+2.4         Operating Environment
+* Android 8.0+ smartphones
+* 1GB RAM minimum
+* Intermittent 2G/3G/4G connectivity
+2.5 User documentation
+* Download and install the app using the link provided or on the Play Store on Android 8.0 or higher (with at least 1GB RAM and 200MB storage free).
+* Registration Account - students can create their own; teachers/admin can use credentials provided by the school.
+* Click on the main dashboard to view lessons, quizzes, downloads, and sync status.
+* You will find and download lessons by subject or topic to use offline.
+* Students can take quizzes, and the app will provide feedback immediately, even in offline mode.
+* In the downloads section, students can see which content has been downloaded for offline access.
+* Sync will occur automatically when the internet is detected and can also happen manually under the Settings page.
+* You can receive push notifications for new lessons, quizzes, and changes.
+* Teachers should log into the CMS to upload new lessons or quizzes.
+* Admin staff can use the CMS to check analytics, track student usage, and manage content.
+* For troubleshooting, check to see if your login credentials are correct, verify the content has been downloaded, or contact support either via email/WhatsApp at [insert contact information].
+* User Roles:
+- Student: retract lessons/quizzes, take the quizzes offline, sync progress, do not count progress until online.
+- Teacher: upload/update content, monitor student progress.
+- Admin/support: manage users, manage content, technical support.
+
+
+2.6 Assumptions and dependencies
+* Internet Access: Schools provide a minimally acceptable level of internet access once weekly for monitoring student progress and exposing students to new content.
+* Teacher Preparedness: Teachers have been trained in uploading and managing content in the CMS.
+* Device Ownership: Students have access to at least one Android 8.0+ smartphone with 1GB of RAM and free storage of at least 200MB.
+* Student Skills: Students have rudimentary skills in navigating a smartphone.
+* Server Availability: The CMS and APIs (cloud-based) continue to be operational and maintain a minimum 99% uptime (non-functional requirement).
+* Security & Compliance: All data transmission is in accordance with data protection regulations (e.g., GDPR-equivalent).
+* External Dependencies: The system relies on third-party services that include Firebase Cloud Messaging and SQLite/Firebase for local storage. Changes to the service could impact performance.
+* Language Support: The first release supports English and French, any additional localization will depend on funding and demand in the region.
+* Content Licensing: Schools/teachers ensure that all content uploaded to the CMS follows acceptable copyright and open-license criteria.
+
+
+
+
+
+
+3.         External Interface Requirements
+3.1         User Interfaces
+* Mobile App User Interface:
+* An intuitive, child-friendly design with oversized buttons and icons.
+* A home screen organized as a navigation bar with “Lessons,” “Quizzes,” and “Downloads”.
+* An offline indicator that displays which material is available offline.
+* Login/registration screens for both students and educators.
+* Notification area to indicate when new material is uploaded.
+3.2         Hardware Interfaces
+
+
+Device: Android smartphone (minimum of Android 8, 1GB RAM)
+Storage: Minimum free storage of 200 MB per device for downloaded content.
+Connectivity: Will work on 2G, 3G, or 4G but performance is optimized specifically for low bandwidth usage.
+
+
+3.3         Software Interfaces
+Server: Will connect to a web-based content management system (CMS) to sync lessons and quizzes.
+Database: Will use a Firebase/SQLlite database for the local storage of downloaded content and student progress.
+Application Programming Interfaces (APIs): RESTful APIs will provide content, user authentication, and data synchronization.
+3.4         Communications Interfaces
+
+
+Protocols: The application will use HTTPS for secure communication between the application and the server.
+Sync Scheduling: The application will sync automatically when Wi-Fi or other internet connections are detected and will offer the option to sync manually.
+Notifications: The application will send push notifications using Firebase Cloud Messaging to notify students about new content.
+
+
+Security: All transmitted data will be encrypted in transit (TLS 1.2 or higher).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  
+4.         Requirement Specification 
+Stakeholder Requirements Specification
+Functional Requirements
+
+
+Req ID
+	Requirements
+	Description 
+	FR 1
+	User Registration/Login
+	Allow students and teachers to register and login.
+	FR 2
+	Content Download
+	Allow students to download lessons and quizzes for offline use.
+	FR 3
+	Offline mode
+	Content accessible without internet after download.
+	FR 4
+	Quizzes and Feedback
+	Students take quizzes and receive instant feedback.
+	FR 5
+	Sync Progress
+	Automatically sync student progress when online.
+	FR 6
+	Teacher Upload Portal
+	Teachers can upload or update content
+	FR 7
+	Notifications
+	Notify Students when new content is available.
+	
+
+5.         Other Nonfunctional Requirements
+   1. Example of Non-Functional Requirements (EDIT THIS PART)
+
+
+
+
+Requirement Type
+	Req ID
+	Description 
+	Security
+	NFR 1
+	Secure login with authentication.
+	Performance 
+	NFR 2
+	The app must support at least 500 concurrent users syncing.
+	Usability 
+	NFR 3
+	Interface simple enough for ages 10+.
+	Reliability
+	NFR 4
+	99% uptime for cloud servers.
+	Portability
+	NFR 5
+	Runs on low-end android devices.
+	Localisation
+	NFR 6
+	Supports English and French at Launch
+	Scalability
+	NFR 7
+	Allow expansion to new regions/content easily.
+	
+
+
+
+
+
+6.Appendix 
+Appendix A
+Glossary:
+* Offline-first: An app that prioritizes offline functionality and syncs later.
+* CMS:  Content Management System.
+
+
+Appendix B
+1. Class Diagram
+
+
+Description:
+It indicates the main classes/entities  and their relationships.
+* Classes: User, Student, Teacher, Lesson, Quiz, Download ,Sync Manager.
+* Relationships:
+* User is a parent class of Student and Teacher.
+*  Lessons and Quiz are associated with Students through Download. 
+- SyncManager associates the local data with the CMS. 
+Explanation:  It supports data storage and association with users and educational content for offline storage, and allows sync between local data and the CMS.
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+2. Use Case Diagram
+Description: 
+It indicates  interaction between three main users - Student, Teacher, Admin and the system.
+*  Actors: Student, Teacher, Admin
+*  use cases: Login, Download Lessons, Take Quiz, Upload Content, Sync Progress, Receive Notification
+Explanation:  Students can log in, download lessons, take quizzes offline, and sync when they are online. Teachers upload content and review student progress. Admins manage users and content quality. 
+
+
+  
+
+
+
+3. Sequence Diagram
+Description:
+ Shows the interaction step-by-step when a student takes a quiz offline and submits the answers for grading later.
+ Flow: 
+1. Students select the quiz from content that is downloaded.
+2. The system loads the quiz to the user's device.
+3. Students submit the quiz answers.
+4.The app provides feedback immediately.
+5. When online, the results are transmitted back to the CMS. 
+ Explanation:
+ This diagram explains the temporal interaction among Student, App and CMS during quiz-taking and syncing.
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+4. Activity Diagram
+Description:
+ Maps the process of syncing offline data to the Cloud CMS.
+ Steps:
+             1.Determine the Internet connection.
+            2.Assess any unsynced data.
+           3.Upload and download files as necessary.
+           4.Refresh local cache.
+            5.Alert user of sync completed status.
+ Explanation: Illustrates the conditional flow to facilitate a seamless offline-to-online flow.
